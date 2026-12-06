@@ -26,7 +26,7 @@ export const SERVER_INSTRUCTIONS = `Hetzner Cloud API tools. Notes:
 export const ROBOT_INSTRUCTIONS = `
 
 Hetzner Robot tools (robot_*) manage dedicated servers, which are separate from Cloud servers. Use the Robot server_number, not a Cloud server ID.
-- Rescue: robot_enable_rescue only arms the NEXT boot and does not reboot. After it, robot_reset_server (sw, or hw if the server is unresponsive) boots into rescue. Confirm with the user before any reset. robot_get_reset_options shows which types a server supports. Rescue disarms after one boot; robot_disable_rescue cancels it.
+- Rescue: robot_enable_rescue only arms the NEXT boot and does not reboot. After it, call robot_get_reset_options and use a reset type it lists with robot_reset_server to boot into rescue (hw is the usual choice; sw only where offered). Confirm with the user before any reset. Rescue disarms after one boot; robot_disable_rescue cancels it.
 - The rescue root_password is a secret: show it to the user only, never store it or pass it to other tools.
 - Robot rate limits are low (50 resets/hour, 10 wake-on-LAN/hour) and it blocks the caller's IP for 10 minutes after 3 failed logins, so do not retry authentication errors.
 - Cancellation, orders and billing are not available; use the Robot web interface.`;

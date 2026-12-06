@@ -135,7 +135,7 @@ export function registerRobotTools(server: McpServer) {
     server.registerTool(
         "robot_get_reset_options",
         {
-            description: "Reset options of a Robot server: available types (sw = software/ACPI, hw = hardware reset, power = power button, man = manual technician) and operating_status where supported. Omit server_number to list every server that has a reset option",
+            description: "Reset options of a Robot server: available types (sw = software/ACPI, hw = hardware reset, power = power button, power_long = long press of the power button, i.e. forced power-off, man = manual technician). Many servers offer only power, power_long, hw and man and operating_status where supported. Omit server_number to list every server that has a reset option",
             inputSchema: { server_number: serverNumber.optional() },
             annotations: READ_ONLY,
         },
@@ -149,10 +149,10 @@ export function registerRobotTools(server: McpServer) {
     server.registerTool(
         "robot_enable_rescue",
         {
-            description: "Activate the Robot Rescue System for the NEXT boot of a dedicated server. Does not reboot: follow with robot_reset_server once the user agrees. Returns a root password (treat as a secret; show only to the user). Pass authorized_keys (fingerprints of keys stored in Robot) to log in by key. Rescue deactivates itself after the first boot into it",
+            description: "Activate the Robot Rescue System for the NEXT boot of a dedicated server. Does not reboot: once the user agrees, call robot_get_reset_options and follow with robot_reset_server using a listed type (hw is the usual choice). Returns a root password (treat as a secret; show only to the user). Pass authorized_keys (fingerprints of keys stored in Robot) to log in by key. Rescue deactivates itself after the first boot into it",
             inputSchema: {
                 server_number: serverNumber,
-                os: z.enum(["linux", "vkvm"]).optional().describe("Rescue OS (default linux)"),
+                os: z.string().regex(/^[a-z0-9_]+$/).optional().describe("Rescue OS, one of rescue.os from robot_get_boot_config (e.g. linux, vkvm). Default linux"),
                 authorized_keys: z.array(z.string().min(1)).optional().describe("SSH key fingerprints (as listed in Robot, e.g. 56:29:99:...) to authorize"),
                 keyboard: z.string().optional().describe("Keyboard layout (default us)"),
             },
@@ -178,10 +178,10 @@ export function registerRobotTools(server: McpServer) {
     server.registerTool(
         "robot_reset_server",
         {
-            description: "Reset (reboot) a dedicated server NOW; running services are interrupted and there is no undo. sw = software/ACPI reset, hw = hardware reset, power = press the power button, man = manual reset by a data centre technician (can take a while; only one at a time). Check robot_get_reset_options for the types the server supports. Robot allows only 50 resets per hour. Confirm with the user first",
+            description: "Reset (reboot) a dedicated server NOW; running services are interrupted and there is no undo. sw = software/ACPI reset (only where offered), hw = hardware reset (usual choice to boot into rescue), power = press the power button, power_long = long press of the power button (forced power-off), man = manual reset by a data centre technician (can take a while; only one at a time). Call robot_get_reset_options first and use a type it lists. Robot allows only 50 resets per hour. Confirm with the user first",
             inputSchema: {
                 server_number: serverNumber,
-                type: z.enum(["sw", "hw", "power", "man"]),
+                type: z.enum(["sw", "hw", "power", "power_long", "man"]),
             },
             annotations: DESTRUCTIVE,
         },

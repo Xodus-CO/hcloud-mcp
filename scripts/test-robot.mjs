@@ -173,6 +173,17 @@ test("robot_enable_rescue: POST os + authorized_key[] fingerprints", async () =>
     assert.equal(body.has("keyboard"), false);
 });
 
+test("robot_enable_rescue passes a server-provided os value, rejects malformed ones", async () => {
+    responder = () => reply(200, { rescue: { active: true, os: "vkvm" } });
+    await call("robot_enable_rescue", { server_number: 321, os: "vkvm" });
+    assert.equal(new URLSearchParams(calls[0].body).get("os"), "vkvm");
+    await call("robot_enable_rescue", { server_number: 321, os: "linuxold" });
+    assert.equal(new URLSearchParams(calls[1].body).get("os"), "linuxold");
+    const n = calls.length;
+    assert.equal((await call("robot_enable_rescue", { server_number: 321, os: "Linux; rm" })).isError, true);
+    assert.equal(calls.length, n);
+});
+
 test("robot_disable_rescue: DELETE", async () => {
     responder = () => reply(200, { rescue: { active: false } });
     assert.equal(JSON.parse(text(await call("robot_disable_rescue", { server_number: 321 }))).active, false);
@@ -182,7 +193,7 @@ test("robot_disable_rescue: DELETE", async () => {
 
 test("robot_reset_server: POST type, rejects unknown types", async () => {
     responder = () => reply(200, { reset: { server_number: 321, type: "hw" } });
-    for (const type of ["sw", "hw", "power", "man"]) {
+    for (const type of ["sw", "hw", "power", "power_long", "man"]) {
         await call("robot_reset_server", { server_number: 321, type });
         assert.equal(new URLSearchParams(calls[calls.length - 1].body).get("type"), type);
     }

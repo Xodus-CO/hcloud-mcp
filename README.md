@@ -121,13 +121,15 @@ Create a webservice user in Robot under *Settings > Web service and app settings
 }
 ```
 
+Quote the values in a shell or `.env` file: webservice usernames start with `#` and passwords may contain `$`. Write `HROBOT_USER='#ws+12345678'` and `HROBOT_PASSWORD='...'` with single quotes. Unquoted, a shell expands `$...` in the password and dotenv treats `#...` as a comment. In an MCP client's JSON config the values work as they are.
+
 Credentials are read only from the environment, sent only as HTTP Basic auth to `https://robot-ws.your-server.de` (the host in Hetzner's docs), and are never logged or included in errors or tool output. Robot blocks an IP for 10 minutes after 3 failed logins, so fix a rejected credential instead of retrying. `HCLOUD_TOKEN` is still required.
 
 | Kind | Tools |
 |---|---|
 | **Read** | `robot_list_servers`, `robot_get_server`, `robot_list_ips`, `robot_get_ip`, `robot_list_subnets`, `robot_get_subnet`, `robot_list_rdns`, `robot_get_rdns`, `robot_get_traffic`, `robot_get_boot_config` (rescue state), `robot_get_reset_options` |
 | **Rescue** | `robot_enable_rescue` (optional SSH key fingerprints; arms the next boot, no reboot), `robot_disable_rescue` |
-| **Reset** | `robot_reset_server` (`sw`, `hw`, `power`, `man`) |
+| **Reset** | `robot_reset_server` (`sw`, `hw`, `power`, `power_long`, `man`; use a type listed by `robot_get_reset_options`) |
 | **Reverse DNS** | `robot_set_rdns`, `robot_delete_rdns` |
 | **Power** | `robot_wake_on_lan` |
 
