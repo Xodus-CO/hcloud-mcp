@@ -19,7 +19,7 @@ const record = z.object({
 });
 const records = z.array(record).min(1);
 const ttl = z.number().int().describe("TTL in seconds");
-const labels = z.record(z.string());
+const labels = z.record(z.string(), z.string());
 const labelSelector = z.string().optional().describe("Label selector, e.g. env=prod");
 const nameserver = z.object({
     address: z.string().describe("IPv4 or IPv6 of the primary nameserver"),
@@ -279,7 +279,7 @@ export function registerDnsTools(server: McpServer) {
         "change_rrset_ttl",
         {
             description: "Change an RRSet's TTL. ttl is required: a number of seconds, or null to fall back to the zone default. Returns an Action",
-            inputSchema: { zone: zoneRef, name: rrName, type: rrType, ttl: ttl.nullable() },
+            inputSchema: { zone: zoneRef, name: rrName, type: rrType, ttl: ttl.nullable().describe("TTL in seconds") },
             annotations: ADDITIVE_IDEMPOTENT,
         },
         async ({ zone, name, type, ttl }) => withToolError(async () =>

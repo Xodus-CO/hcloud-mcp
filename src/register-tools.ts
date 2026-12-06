@@ -71,7 +71,7 @@ export function registerTools(server: McpServer) {
                     .optional(),
                 user_data: z.string().optional().describe("Cloud-Init user data (max 32KiB)"),
                 volumes: z.array(z.number()).optional().describe("Volume IDs to attach at creation"),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE,
         },
@@ -198,7 +198,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 id: z.number(),
                 name: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE_IDEMPOTENT,
         },
@@ -323,8 +323,8 @@ export function registerTools(server: McpServer) {
                         listen_port: z.number().optional(),
                         destination_port: z.number().optional(),
                         proxyprotocol: z.boolean().default(false),
-                        health_check: z.record(z.unknown()).optional().describe("Same shape as add_load_balancer_service.health_check"),
-                        http: z.record(z.unknown()).optional().describe("Same shape as update_load_balancer_service.http (certificates, redirect_http, sticky_sessions, timeout_idle, ...)"),
+                        health_check: z.record(z.string(), z.unknown()).optional().describe("Same shape as add_load_balancer_service.health_check"),
+                        http: z.record(z.string(), z.unknown()).optional().describe("Same shape as update_load_balancer_service.http (certificates, redirect_http, sticky_sessions, timeout_idle, ...)"),
                     }))
                     .optional(),
                 targets: z
@@ -336,7 +336,7 @@ export function registerTools(server: McpServer) {
                         use_private_ip: z.boolean().optional(),
                     }))
                     .optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE,
         },
@@ -375,7 +375,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 id: z.number(),
                 name: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE_IDEMPOTENT,
         },
@@ -568,7 +568,7 @@ export function registerTools(server: McpServer) {
                     .array(z.object({ destination: z.string(), gateway: z.string() }))
                     .optional()
                     .describe("Routes: destination (CIDR), gateway (IP)"),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE,
         },
@@ -605,7 +605,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 id: z.number(),
                 name: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE_IDEMPOTENT,
         },
@@ -689,7 +689,7 @@ export function registerTools(server: McpServer) {
                 format: z.enum(["xfs", "ext4"]).optional(),
                 location: z.string().optional().describe("Location name, e.g. fsn1 (omit if server set)"),
                 server: z.number().optional().describe("Server ID to attach to on creation (omit if location set)"),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE,
         },
@@ -722,7 +722,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 id: z.number(),
                 name: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE_IDEMPOTENT,
         },
@@ -812,7 +812,7 @@ export function registerTools(server: McpServer) {
                 name: z.string(),
                 rules: z.array(firewallRuleSchema).optional(),
                 apply_to: z.array(firewallApplyToSchema).optional().describe("Apply firewall to these servers or label_selector after creation"),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE,
         },
@@ -835,7 +835,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 id: z.number(),
                 name: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE_IDEMPOTENT,
         },
@@ -932,7 +932,7 @@ export function registerTools(server: McpServer) {
                 home_location: z.string().optional(),
                 server: z.number().optional(),
                 description: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE,
         },
@@ -956,7 +956,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 id: z.number(),
                 description: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE_IDEMPOTENT,
         },
@@ -1032,7 +1032,7 @@ export function registerTools(server: McpServer) {
                 location: z.string().optional().describe("Location name or ID, e.g. fsn1 (omit if assignee_id set)"),
                 assignee_id: z.number().optional().describe("Server ID to assign to immediately (omit if location set)"),
                 auto_delete: z.boolean().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE,
         },
@@ -1077,7 +1077,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 id: z.number(),
                 name: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE_IDEMPOTENT,
         },
@@ -1150,7 +1150,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 name: z.string(),
                 public_key: z.string(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE,
         },
@@ -1173,7 +1173,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 id: z.number(),
                 name: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE_IDEMPOTENT,
         },
@@ -1321,7 +1321,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 name: z.string(),
                 type: z.enum(["spread"]),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE,
         },
@@ -1356,7 +1356,7 @@ export function registerTools(server: McpServer) {
             inputSchema: {
                 id: z.number(),
                 name: z.string().optional(),
-                labels: z.record(z.string()).optional(),
+                labels: z.record(z.string(), z.string()).optional(),
             },
             annotations: ADDITIVE_IDEMPOTENT,
         },

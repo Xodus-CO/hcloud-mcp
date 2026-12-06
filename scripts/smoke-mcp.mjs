@@ -94,4 +94,23 @@ if (robotNames(await start({ ...robotCreds, HCLOUD_TOOLSETS: "dns" })).length) f
 if (robotNames(await start({ ...robotCreds, HCLOUD_TOOLSETS: "robot" })).length !== EXPECTED_ROBOT_TOOLS) fail("HCLOUD_TOOLSETS=robot wiring");
 if (robotNames(await start({ HCLOUD_TOOLSETS: "robot" })).length) fail("HCLOUD_TOOLSETS=robot without credentials should load nothing");
 console.log(`ok   robot: opt-in gating, ${EXPECTED_ROBOT_TOOLS} tools with credentials`);
+
+// Input-schema regression (#36, zod 4 migration): required fields, enums and regex patterns
+// must survive the schema -> JSON Schema conversion that clients see in tools/list.
+const sameSet = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+const schemaOf = (info, name) => info.tools.find((t) => t.name === name)?.inputSchema ?? fail(`tool ${name} missing`);
+const createServer = schemaOf(all, "create_server");
+if (!sameSet(createServer.required ?? [], ["name", "server_type", "image"])) fail(`create_server required: ${createServer.required}`);
+if (createServer.properties?.location?.type !== "string" || createServer.properties.name?.type !== "string") fail("create_server property types");
+if (createServer.properties?.labels?.type !== "object" || createServer.properties.labels.additionalProperties?.type !== "string") fail("create_server labels should be a string map");
+const robotSchema = (n) => schemaOf(withRobot, n);
+const traffic = robotSchema("robot_get_traffic");
+if (!sameSet(traffic.properties?.type?.enum ?? [], ["day", "month", "year"])) fail("robot_get_traffic type enum");
+if (!(traffic.required ?? []).includes("type")) fail("robot_get_traffic type must be required");
+const reset = robotSchema("robot_reset_server");
+if (!sameSet(reset.properties?.type?.enum ?? [], ["sw", "hw", "power", "power_long", "man"])) fail("robot_reset_server type enum");
+const rescue = robotSchema("robot_enable_rescue");
+if (rescue.properties?.os?.pattern !== "^[a-z0-9_]+$") fail(`robot_enable_rescue os pattern: ${rescue.properties?.os?.pattern}`);
+if ((rescue.required ?? []).includes("os")) fail("robot_enable_rescue os must stay optional");
+console.log("ok   input schemas: required fields, enums, regex preserved");
 console.log("smoke passed");

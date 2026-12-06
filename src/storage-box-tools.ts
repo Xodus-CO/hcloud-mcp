@@ -21,7 +21,7 @@ const snapPath = (id: number, snap: number) => `${boxPath(id)}/snapshots/${snap}
 const boxId = z.number().int().positive().describe("Storage Box ID");
 const subaccountId = z.number().int().positive().describe("Subaccount ID");
 const snapshotId = z.number().int().positive().describe("Snapshot ID");
-const labels = z.record(z.string());
+const labels = z.record(z.string(), z.string());
 const labelSelector = z.string().optional().describe("Label selector, e.g. env=prod");
 const sort = z
     .array(z.string())
