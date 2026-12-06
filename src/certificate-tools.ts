@@ -8,7 +8,7 @@ import { ADDITIVE, ADDITIVE_IDEMPOTENT, DESTRUCTIVE_IDEMPOTENT, READ_ONLY, json,
 
 const certId = z.number().int().describe("Certificate ID");
 const certType = z.enum(["uploaded", "managed"]);
-const labels = z.record(z.string());
+const labels = z.record(z.string(), z.string());
 
 const MANAGED_REQUIREMENTS =
     "Managed (Let's Encrypt) certificates are validated via DNS: every domain must be in a PRIMARY Hetzner DNS zone (create_zone) " +
