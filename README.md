@@ -2,7 +2,7 @@
 
 [![Hcloud MCP server](https://mcprush.com/badge/hcloud-mcp/card.svg)](https://mcprush.com/to/hcloud-mcp?ref=badge)
 
-Standalone **MCP (Model Context Protocol) server** for the [Hetzner Cloud API](https://docs.hetzner.cloud/): servers, networking, load balancers, volumes, DNS, certificates, snapshots and Storage Boxes. It has 162 tools, and every tool tells the client whether it is read-only or destructive. Use it with any MCP client: Cursor, Claude Desktop, Claude Code, CLI tools, [smithery.ai](https://smithery.ai), or custom agents.
+Standalone **MCP (Model Context Protocol) server** for the [Hetzner Cloud API](https://docs.hetzner.cloud/): servers, networking, load balancers, volumes, DNS, certificates, snapshots, Storage Boxes and (opt-in) Robot dedicated servers. It has 162 Cloud tools plus 17 opt-in Robot tools, and every tool tells the client whether it is read-only or destructive. Use it with any MCP client: Cursor, Claude Desktop, Claude Code, CLI tools, [smithery.ai](https://smithery.ai), or custom agents.
 
 - **Repository:** [github.com/Xodus-CO/hcloud-mcp](https://github.com/Xodus-CO/hcloud-mcp)
 - **Hetzner Cloud:** [Get started](https://hetzner.cloud/?ref=IAYKetqPnlq9) — new signups get €20 credit.
@@ -93,7 +93,7 @@ The server exposes Hetzner Cloud API operations as MCP tools:
 
 ### Limiting tools (`HCLOUD_TOOLSETS`)
 
-The server exposes 162 tools. Some MCP clients cap the total number of tools, or slow down with very many. Set `HCLOUD_TOOLSETS` to load only the groups you need. The `core` group is always loaded.
+The server exposes 162 Cloud tools, plus 17 Robot tools when Robot credentials are set. Some MCP clients cap the total number of tools, or slow down with very many. Set `HCLOUD_TOOLSETS` to load only the groups you need. The `core` group is always loaded.
 
 | Toolset | Contents |
 |---|---|
@@ -180,7 +180,7 @@ The tools follow the Hetzner API as of November 2026 ([Hetzner changelog](https:
 
 See [GitHub Releases](https://github.com/Xodus-CO/hcloud-mcp/releases) for full notes.
 
-- **Unreleased:** Opt-in Hetzner Robot tool group (`robot_*`) for dedicated servers, enabled by `HROBOT_USER` and `HROBOT_PASSWORD` (#21).
+- **0.5.0:** Opt-in Hetzner Robot tool group (`robot_*`) for dedicated servers, enabled by `HROBOT_USER` and `HROBOT_PASSWORD` (#21).
 - **0.4.1:** README update only (no code changes).
 - **0.4.0:** Removed the Hetzner SDK dependency; every tool now calls the API through one small fetch client. Every tool declares MCP annotations. `create_load_balancer` accepts an existing Primary IP, a network, services and targets.
 - **0.3.1:** Volumes use `assignee`. CI added. (Not published to npm separately; included in 0.4.0.)
